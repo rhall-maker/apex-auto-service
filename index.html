@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Auto | Premium Service & Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --ink: #0f0e0d;
+      --smoke: #1c1b19;
+      --steel: #2e2d2b;
+      --mid: #6b6762;
+      --rule: #e2ddd8;
+      --cream: #f7f4f0;
+      --paper: #fdfcfa;
+      --orange: #e05c1a;
+      --orange-d: #b84a12;
+      --white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 200;
+      background: rgba(253,252,250,0.94); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--rule);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 3rem; height: 62px;
+    }
+    .nav-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.35rem; color: var(--ink); letter-spacing: 0.01em;
+    }
+    .nav-logo em { color: var(--orange); font-style: italic; }
+    .nav-links { display: flex; gap: 0; list-style: none; }
+    .nav-links a {
+      font-size: 0.78rem; font-weight: 500; color: var(--mid);
+      text-decoration: none; padding: 0 1.1rem; height: 62px;
+      display: flex; align-items: center; letter-spacing: 0.06em;
+      text-transform: uppercase; transition: color 0.2s;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-links a:hover { color: var(--ink); border-bottom-color: var(--orange); }
+    .nav-book {
+      background: var(--orange); color: var(--white);
+      padding: 0.5rem 1.4rem; font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      border: none; cursor: pointer; transition: background 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .nav-book:hover { background: var(--orange-d); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr;
+      padding-top: 62px; overflow: hidden;
+    }
+    .hero-left {
+      background: var(--ink); padding: 6rem 4rem;
+      display: flex; flex-direction: column; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .hero-texture {
+      position: absolute; inset: 0; pointer-events: none; opacity: 0.04;
+      background-image: repeating-linear-gradient(
+        45deg, #fff 0, #fff 1px, transparent 0, transparent 50%
+      );
+      background-size: 12px 12px;
+    }
+    .hero-line {
+      position: absolute; left: 0; top: 0; width: 3px; height: 100%;
+      background: linear-gradient(to bottom, transparent, var(--orange), transparent);
+    }
+    .hero-tag {
+      font-size: 0.68rem; font-weight: 600; letter-spacing: 0.35em;
+      text-transform: uppercase; color: var(--orange);
+      margin-bottom: 2rem; position: relative; z-index: 2;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .hero-tag::before { content: ''; width: 28px; height: 1px; background: var(--orange); }
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(3rem, 5.5vw, 5.5rem);
+      line-height: 1.05; color: var(--white);
+      margin-bottom: 1.75rem; position: relative; z-index: 2;
+    }
+    h1 em { font-style: italic; color: var(--orange); }
+    .hero-sub {
+      font-size: 0.95rem; font-weight: 300; line-height: 1.85;
+      color: rgba(255,255,255,0.5); max-width: 380px;
+      margin-bottom: 3rem; position: relative; z-index: 2;
+    }
+    .hero-btns { display: flex; gap: 1rem; position: relative; z-index: 2; }
+    .btn-primary {
+      background: var(--orange); color: var(--white);
+      padding: 0.85rem 2.2rem; font-size: 0.8rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      border: none; cursor: pointer; transition: background 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .btn-primary:hover { background: var(--orange-d); }
+    .btn-secondary {
+      background: transparent; color: rgba(255,255,255,0.7);
+      padding: 0.85rem 2.2rem; font-size: 0.8rem; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,0.2); cursor: pointer;
+      transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+    }
+    .btn-secondary:hover { border-color: rgba(255,255,255,0.5); color: var(--white); }
+    .hero-right {
+      background: var(--cream); padding: 5rem 4rem;
+      display: flex; flex-direction: column; justify-content: center; gap: 1px;
+    }
+    .hero-right-label {
+      font-size: 0.68rem; font-weight: 600; letter-spacing: 0.3em;
+      text-transform: uppercase; color: var(--mid); margin-bottom: 1.5rem;
+    }
+    .service-pill {
+      background: var(--white); padding: 1.4rem 1.75rem;
+      display: flex; align-items: center; justify-content: space-between;
+      border: 1px solid var(--rule); margin-bottom: 0.75rem;
+      cursor: pointer; transition: all 0.2s; position: relative;
+    }
+    .service-pill:hover { border-color: var(--orange); box-shadow: 0 2px 16px rgba(224,92,26,0.08); }
+    .service-pill::before {
+      content: ''; position: absolute; left: 0; top: 0;
+      width: 3px; height: 100%; background: var(--orange);
+      transform: scaleY(0); transition: transform 0.2s;
+    }
+    .service-pill:hover::before { transform: scaleY(1); }
+    .pill-left { display: flex; align-items: center; gap: 1rem; }
+    .pill-icon {
+      width: 38px; height: 38px; background: var(--cream);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .pill-name { font-size: 0.9rem; font-weight: 600; color: var(--ink); }
+    .pill-time { font-size: 0.72rem; color: var(--mid); margin-top: 2px; }
+    .pill-price { font-family: 'DM Serif Display', serif; font-size: 1.2rem; color: var(--ink); }
+    .pill-arrow { font-size: 1rem; color: var(--rule); transition: all 0.2s; }
+    .service-pill:hover .pill-arrow { color: var(--orange); transform: translateX(4px); }
+
+    /* ── STRIP ── */
+    .strip {
+      background: var(--orange);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+    }
+    .strip-item {
+      padding: 2rem 2.5rem; border-right: 1px solid rgba(255,255,255,0.2);
+      text-align: center;
+    }
+    .strip-item:last-child { border-right: none; }
+    .strip-num {
+      font-family: 'DM Serif Display', serif; font-size: 2.8rem;
+      color: var(--white); line-height: 1;
+    }
+    .strip-label {
+      font-size: 0.68rem; font-weight: 500; letter-spacing: 0.18em;
+      text-transform: uppercase; color: rgba(255,255,255,0.7); margin-top: 0.3rem;
+    }
+
+    /* ── SERVICES ── */
+    .services { padding: 7rem 0; background: var(--paper); }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 3rem; }
+    .section-head { margin-bottom: 4rem; }
+    .eyebrow {
+      font-size: 0.68rem; font-weight: 600; letter-spacing: 0.3em;
+      text-transform: uppercase; color: var(--orange);
+      display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.75rem;
+    }
+    .eyebrow::before { content: ''; width: 20px; height: 1px; background: var(--orange); }
+    h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.1; color: var(--ink);
+    }
+    h2 em { font-style: italic; color: var(--orange); }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .svc-card {
+      background: var(--white); padding: 2.5rem;
+      border: 1px solid var(--rule); position: relative;
+      overflow: hidden; cursor: pointer; transition: all 0.3s;
+    }
+    .svc-card:hover { border-color: var(--orange); box-shadow: 0 8px 32px rgba(0,0,0,0.06); transform: translateY(-3px); }
+    .svc-card::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 100%; height: 3px; background: var(--orange);
+      transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
+    }
+    .svc-card:hover::after { transform: scaleX(1); }
+    .svc-num {
+      font-family: 'DM Serif Display', serif; font-size: 4rem;
+      color: rgba(0,0,0,0.04); position: absolute; top: 1rem; right: 1.5rem;
+      line-height: 1;
+    }
+    .svc-emoji { font-size: 2rem; margin-bottom: 1.25rem; display: block; }
+    .svc-name {
+      font-family: 'DM Serif Display', serif; font-size: 1.3rem;
+      color: var(--ink); margin-bottom: 0.6rem;
+    }
+    .svc-desc { font-size: 0.83rem; color: var(--mid); line-height: 1.75; font-weight: 300; margin-bottom: 1.5rem; }
+    .svc-from {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--mid);
+    }
+    .svc-from strong { color: var(--orange); font-size: 1.1rem; font-family: 'DM Serif Display', serif; }
+    .svc-arrow { position: absolute; bottom: 2rem; right: 2rem; color: var(--rule); transition: all 0.2s; font-size: 1.1rem; }
+    .svc-card:hover .svc-arrow { color: var(--orange); transform: translate(3px, -3px); }
+
+    /* ── WHY ── */
+    .why { padding: 7rem 0; background: var(--ink); }
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+    .why-left h2 { color: var(--white); margin-bottom: 1.5rem; }
+    .why-left p { font-size: 0.9rem; color: rgba(255,255,255,0.5); line-height: 1.85; font-weight: 300; margin-bottom: 2.5rem; }
+    .why-points { display: flex; flex-direction: column; gap: 1rem; }
+    .why-point {
+      display: flex; align-items: flex-start; gap: 1.25rem;
+      padding: 1.25rem; background: rgba(255,255,255,0.04);
+      border-left: 2px solid var(--orange);
+    }
+    .why-point-icon { font-size: 1.2rem; margin-top: 0.1rem; flex-shrink: 0; }
+    .why-point-title { font-size: 0.9rem; font-weight: 600; color: var(--white); margin-bottom: 0.3rem; }
+    .why-point-desc { font-size: 0.8rem; color: rgba(255,255,255,0.45); line-height: 1.6; font-weight: 300; }
+    .why-right { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(255,255,255,0.08); }
+    .cert-item {
+      background: var(--smoke); padding: 2rem;
+      text-align: center; transition: background 0.2s;
+    }
+    .cert-item:hover { background: var(--steel); }
+    .cert-icon { font-size: 2.5rem; margin-bottom: 0.75rem; display: block; }
+    .cert-name { font-size: 0.78rem; font-weight: 600; color: rgba(255,255,255,0.7); letter-spacing: 0.1em; text-transform: uppercase; }
+
+    /* ── BOOKING ── */
+    .booking { padding: 7rem 0; background: var(--cream); }
+    .booking-head {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; margin-bottom: 3rem; align-items: end;
+    }
+    .booking-head p { font-size: 0.88rem; color: var(--mid); line-height: 1.85; font-weight: 300; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { padding: 7rem 0; background: var(--paper); }
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .testi-card {
+      background: var(--white); padding: 2rem;
+      border: 1px solid var(--rule); position: relative;
+    }
+    .testi-quote {
+      font-family: 'DM Serif Display', serif; font-size: 3rem;
+      color: var(--orange); line-height: 1; margin-bottom: 0.5rem;
+    }
+    .testi-text { font-size: 0.88rem; color: var(--mid); line-height: 1.8; font-weight: 300; font-style: italic; margin-bottom: 1.5rem; }
+    .testi-author { display: flex; align-items: center; gap: 0.75rem; }
+    .testi-avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: var(--orange); display: flex; align-items: center;
+      justify-content: center; font-weight: 700; color: var(--white); font-size: 0.85rem;
+    }
+    .testi-name { font-size: 0.82rem; font-weight: 600; color: var(--ink); }
+    .testi-car { font-size: 0.72rem; color: var(--mid); }
+    .testi-stars { color: var(--orange); font-size: 0.75rem; margin-bottom: 0.75rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink); color: var(--white);
+      padding: 4rem 3rem 2rem;
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem; margin-bottom: 3rem;
+    }
+    .footer-logo {
+      font-family: 'DM Serif Display', serif; font-size: 1.4rem;
+      margin-bottom: 1rem;
+    }
+    .footer-logo em { color: var(--orange); font-style: italic; }
+    .footer-tagline { font-size: 0.82rem; color: rgba(255,255,255,0.4); line-height: 1.7; font-weight: 300; max-width: 240px; }
+    .footer-col-title {
+      font-size: 0.65rem; font-weight: 600; letter-spacing: 0.25em;
+      text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 1.25rem;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-links a {
+      font-size: 0.82rem; color: rgba(255,255,255,0.5);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--white); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 1.5rem; display: flex;
+      justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-copy { font-size: 0.72rem; color: rgba(255,255,255,0.25); }
+    .footer-badge {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 0.72rem; color: rgba(255,255,255,0.25);
+    }
+    .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #22c55e; }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .strip { grid-template-columns: repeat(2, 1fr); }
+      .services-grid, .testi-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .why-right { display: none; }
+      .booking-head { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      nav { padding: 0 1.5rem; }
+      .nav-links { display: none; }
+      .wrap { padding: 0 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Apex <em>Auto</em></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#booking">Book</a></li>
+    <li><a href="#">Locations</a></li>
+  </ul>
+  <button class="nav-book" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Now</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-texture"></div>
+    <div class="hero-line"></div>
+    <div class="hero-tag">Premium Auto Service</div>
+    <h1>Your Car<br>Deserves <em>Better.</em></h1>
+    <p class="hero-sub">Certified technicians, genuine parts, and transparent pricing. Schedule your service in minutes — no waiting, no guessing.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book a Service</button>
+      <button class="btn-secondary" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">View Services</button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-label">Popular Services</div>
+    <div class="service-pill">
+      <div class="pill-left">
+        <div class="pill-icon">🛢️</div>
+        <div>
+          <div class="pill-name">Oil Change</div>
+          <div class="pill-time">30–45 min · Full synthetic available</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:1rem">
+        <div class="pill-price">$69</div>
+        <div class="pill-arrow">→</div>
+      </div>
+    </div>
+    <div class="service-pill">
+      <div class="pill-left">
+        <div class="pill-icon">🔧</div>
+        <div>
+          <div class="pill-name">Brake Service</div>
+          <div class="pill-time">1–2 hrs · Pads, rotors & fluid</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:1rem">
+        <div class="pill-price">$189</div>
+        <div class="pill-arrow">→</div>
+      </div>
+    </div>
+    <div class="service-pill">
+      <div class="pill-left">
+        <div class="pill-icon">🔋</div>
+        <div>
+          <div class="pill-name">Battery Check & Replace</div>
+          <div class="pill-time">20–30 min · Free diagnostic</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:1rem">
+        <div class="pill-price">$149</div>
+        <div class="pill-arrow">→</div>
+      </div>
+    </div>
+    <div class="service-pill">
+      <div class="pill-left">
+        <div class="pill-icon">🛞</div>
+        <div>
+          <div class="pill-name">Tire Rotation & Balance</div>
+          <div class="pill-time">45–60 min · 4-wheel alignment check</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:1rem">
+        <div class="pill-price">$79</div>
+        <div class="pill-arrow">→</div>
+      </div>
+    </div>
+    <div class="service-pill">
+      <div class="pill-left">
+        <div class="pill-icon">🔍</div>
+        <div>
+          <div class="pill-name">Full Vehicle Inspection</div>
+          <div class="pill-time">60–90 min · 150-point check</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:1rem">
+        <div class="pill-price">$49</div>
+        <div class="pill-arrow">→</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-item"><div class="strip-num">24K+</div><div class="strip-label">Vehicles Serviced</div></div>
+  <div class="strip-item"><div class="strip-num">98%</div><div class="strip-label">Customer Satisfaction</div></div>
+  <div class="strip-item"><div class="strip-num">3</div><div class="strip-label">Service Locations</div></div>
+  <div class="strip-item"><div class="strip-num">ASE</div><div class="strip-label">Certified Technicians</div></div>
+</div>
+
+<!-- SERVICES -->
+<div class="services" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">What We Offer</div>
+      <h2>Every Service Your<br>Vehicle <em>Needs</em></h2>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card">
+        <div class="svc-num">01</div>
+        <span class="svc-emoji">🛢️</span>
+        <div class="svc-name">Oil & Filter Change</div>
+        <div class="svc-desc">Conventional, synthetic blend, or full synthetic. We use OEM-grade filters and reset your service indicator.</div>
+        <div class="svc-from">From <strong>$69</strong></div>
+        <div class="svc-arrow">↗</div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-num">02</div>
+        <span class="svc-emoji">🔧</span>
+        <div class="svc-name">Brake Repair & Service</div>
+        <div class="svc-desc">Pads, rotors, calipers, and brake fluid flush. We inspect the full system and provide a written estimate before any work begins.</div>
+        <div class="svc-from">From <strong>$189</strong></div>
+        <div class="svc-arrow">↗</div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-num">03</div>
+        <span class="svc-emoji">🛞</span>
+        <div class="svc-name">Tires & Alignment</div>
+        <div class="svc-desc">Rotation, balancing, and 4-wheel alignment. New tire fitment available for all makes and models.</div>
+        <div class="svc-from">From <strong>$79</strong></div>
+        <div class="svc-arrow">↗</div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-num">04</div>
+        <span class="svc-emoji">❄️</span>
+        <div class="svc-name">AC & Climate Control</div>
+        <div class="svc-desc">Refrigerant recharge, leak detection, compressor and condenser service for year-round comfort.</div>
+        <div class="svc-from">From <strong>$129</strong></div>
+        <div class="svc-arrow">↗</div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-num">05</div>
+        <span class="svc-emoji">⚙️</span>
+        <div class="svc-name">Engine Diagnostics</div>
+        <div class="svc-desc">OBD-II scan, live data analysis, and fault code interpretation. We find it fast and explain it clearly.</div>
+        <div class="svc-from">From <strong>$49</strong></div>
+        <div class="svc-arrow">↗</div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-num">06</div>
+        <span class="svc-emoji">🔍</span>
+        <div class="svc-name">Full Vehicle Inspection</div>
+        <div class="svc-desc">150-point bumper-to-bumper inspection with digital report and photos. Required before major road trips or used car purchases.</div>
+        <div class="svc-from">From <strong>$49</strong></div>
+        <div class="svc-arrow">↗</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY -->
+<div class="why" id="why">
+  <div class="wrap">
+    <div class="why-grid">
+      <div class="why-left">
+        <div class="eyebrow" style="color:var(--orange)"><span style="background:var(--orange);width:20px;height:1px;display:inline-block;margin-right:0.6rem"></span>Why Apex Auto</div>
+        <h2 style="color:var(--white);margin-bottom:1.5rem">We Do Things<br><em>Differently.</em></h2>
+        <p>No upsells, no jargon, no surprises. Just honest work done right. Our ASE-certified technicians treat every vehicle like it's their own.</p>
+        <div class="why-points">
+          <div class="why-point">
+            <div class="why-point-icon">📋</div>
+            <div>
+              <div class="why-point-title">Transparent Estimates</div>
+              <div class="why-point-desc">You approve every job before we start. Written quotes, no hidden fees.</div>
+            </div>
+          </div>
+          <div class="why-point">
+            <div class="why-point-icon">⚡</div>
+            <div>
+              <div class="why-point-title">Fast Turnaround</div>
+              <div class="why-point-desc">Most services completed same-day. Loaner vehicles available on request.</div>
+            </div>
+          </div>
+          <div class="why-point">
+            <div class="why-point-icon">🛡️</div>
+            <div>
+              <div class="why-point-title">12-Month Warranty</div>
+              <div class="why-point-desc">All repairs backed by our 12-month / 12,000-mile parts and labor guarantee.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="why-right">
+        <div class="cert-item"><span class="cert-icon">🏆</span><div class="cert-name">ASE Certified</div></div>
+        <div class="cert-item"><span class="cert-icon">🔩</span><div class="cert-name">OEM Parts</div></div>
+        <div class="cert-item"><span class="cert-icon">♻️</span><div class="cert-name">Eco Friendly</div></div>
+        <div class="cert-item"><span class="cert-icon">📱</span><div class="cert-name">Digital Reports</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOOKING -->
+<div class="booking" id="booking">
+  <div class="wrap">
+    <div class="booking-head">
+      <div>
+        <div class="eyebrow">Schedule Your Visit</div>
+        <h2>Book a <em>Service</em></h2>
+      </div>
+      <p>Choose your service, pick a time that works for you, and we'll have your vehicle ready when promised. Confirmation sent instantly.</p>
+    </div>
+    <gomeddo-frontend-builder
+      apiKey="8c049138-55d1-44f7-a092-e87059f8e608"
+      developerName="Auto_Service"
+      environment="PRODUCTION"
+      backgroundColor="#16072D"
+      primaryColor="#9BCFFF"
+    >
+    </gomeddo-frontend-builder>
+    <script type="module" src="https://frontend.gomeddo.com/gomeddo-frontend-builder.mjs"></script>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<div class="testimonials">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">What Customers Say</div>
+      <h2>Real People, Real <em>Results</em></h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <div class="testi-text">Brought my car in for a brake job I'd been quoted $600 elsewhere. Apex did it for $289 and had it back to me by noon. That's my shop from now on.</div>
+        <div class="testi-author">
+          <div class="testi-avatar">MR</div>
+          <div>
+            <div class="testi-name">Marcus R.</div>
+            <div class="testi-car">2021 BMW 3 Series</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <div class="testi-text">The online booking was dead simple. I picked my service, dropped the car off, got a digital report with photos, and picked it up — no phone tag, no waiting.</div>
+        <div class="testi-author">
+          <div class="testi-avatar">SL</div>
+          <div>
+            <div class="testi-name">Simone L.</div>
+            <div class="testi-car">2019 Honda CR-V</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <div class="testi-text">Finally an auto shop that doesn't talk down to you. They explained everything, sent photos of the issue, and didn't push a single unnecessary service. Refreshing.</div>
+        <div class="testi-author">
+          <div class="testi-avatar">TD</div>
+          <div>
+            <div class="testi-name">Tricia D.</div>
+            <div class="testi-car">2022 Tesla Model 3</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap" style="max-width:1200px">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">Apex <em>Auto</em></div>
+        <p class="footer-tagline">Premium automotive service with honest pricing, certified technicians, and a guarantee you can count on.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-links">
+          <li><a href="#">Oil Change</a></li>
+          <li><a href="#">Brakes</a></li>
+          <li><a href="#">Tires</a></li>
+          <li><a href="#">Diagnostics</a></li>
+          <li><a href="#">Inspection</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <ul class="footer-links">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Locations</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <ul class="footer-links">
+          <li><a href="#">(555) 200-AUTO</a></li>
+          <li><a href="#">hello@apexauto.com</a></li>
+          <li><a href="#">Mon–Sat 7am–6pm</a></li>
+          <li><a href="#">Find a Location</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Apex Auto Service. All rights reserved.</div>
+      <div class="footer-badge"><div class="badge-dot"></div>All systems operational</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
